@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GymDesk</title>
+<title>GymDesk — Gym Management Platform</title>
+<meta name="description" content="Members, subscriptions, payments, attendance, trainers, equipment, expenses, notices, reports, backups and a full audit trail — one gym management platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +52,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .logo i{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
 .logo svg{width:18px;height:18px;fill:none;stroke:var(--accent-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-.dnav{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--muted)}
+.dnav{display:flex;gap:20px;font-size:14px;font-weight:500;color:var(--muted)}
 .dnav a{padding-block:6px;border-bottom:2px solid transparent}
 .dnav a:hover{color:var(--fg)}
 .dnav a.active{color:var(--fg);border-bottom-color:var(--accent)}
@@ -70,9 +71,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .mnav-in a:last-child{border-bottom:0}
 @media (prefers-reduced-motion:reduce){.mnav-in a{transition:none}}
 .mnav-in a.active,.mnav-in a.active:hover{color:var(--accent)}
-@media (max-width:900px){.dnav{display:none}.burger{display:grid}}
+@media (max-width:1024px){.dnav{display:none}.burger{display:grid}}
 @media (max-width:520px){.hdr-wa{display:none}}
-@media (min-width:901px){.mnav{display:none!important}}
+@media (min-width:1025px){.mnav{display:none!important}}
 
 /* hero */
 .hero{border-top:0;background:radial-gradient(900px 420px at 85% 0%,#1A1410 0%,var(--bg) 70%)}
@@ -159,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="wrap bar">
     <a href="#top" class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></i>GymDesk</a>
     <nav aria-label="Main" class="dnav">
-      <a href="#features">Features</a><a href="#subscriptions">Subscriptions</a><a href="#roles">Roles</a><a href="#audit">Audit trail</a><a href="#stack">Tech stack</a><a href="#contact">Contact</a>
+      <a href="#features">Features</a><a href="#subscriptions">Subscriptions</a><a href="#operations">Operations</a><a href="#reports">Reports</a><a href="#roles">Roles</a><a href="#audit">Audit trail</a><a href="#stack">Tech stack</a><a href="#contact">Contact</a>
     </nav>
     <div class="bar-end">
       <a class="btn btn-wa hdr-wa js-wa" href="#contact" target="_blank" rel="noopener">WhatsApp us</a>
@@ -170,7 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div>
   <div class="mnav" id="mnav" hidden>
     <nav aria-label="Mobile" class="wrap mnav-in">
-      <a href="#features">Features</a><a href="#subscriptions">Subscriptions</a><a href="#roles">Roles</a><a href="#audit">Audit trail</a><a href="#stack">Tech stack</a><a href="#contact">Contact</a>
+      <a href="#features">Features</a><a href="#subscriptions">Subscriptions</a><a href="#operations">Operations</a><a href="#reports">Reports</a><a href="#roles">Roles</a><a href="#audit">Audit trail</a><a href="#stack">Tech stack</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -181,7 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="stack" style="gap:24px">
         <span class="pill">Gym management platform</span>
         <h1>Run your whole gym from one dashboard.</h1>
-        <p class="lead">Members, subscriptions, payments, attendance, trainers and equipment, with role-based access and a full audit trail, so front desk, managers and owners each see exactly what they should.</p>
+        <p class="lead">Members, subscriptions, payments, attendance, trainers, equipment, expenses, notices, reports and backups, with role-based access and a full audit trail, so front desk, managers and owners each see exactly what they should.</p>
         <div class="cta-row">
           <a class="btn btn-wa js-wa" href="#contact" target="_blank" rel="noopener">Chat on WhatsApp</a>
           <a class="btn btn-ghost" href="#features">Explore features</a>
@@ -207,7 +208,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="stack" style="gap:14px;max-width:640px">
         <span class="eyebrow">Everything in one place</span>
         <h2 class="h2">Built for how a gym actually runs.</h2>
-        <p class="lead">From the first sign-up to the last renewal, every desk task has a home.</p>
+        <p class="lead">From the first sign-up to the month-end expenses, every desk task has a home.</p>
       </div>
       <div class="grid" id="features-grid"></div>
     </div>
@@ -228,6 +229,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="step"><em>3</em><div><b>Freeze if needed</b><span>Pause with a reason; it unfreezes on the date you set.</span></div></div>
         <div class="step"><em>4</em><div><b>Renew</b><span>Renew before the subscription expires.</span></div></div>
         <div class="step"><em>5</em><div><b>Settle on expiry</b><span>A job finalises balances when the subscription ends.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="operations">
+    <div class="wrap pad split">
+      <div class="stack">
+        <span class="eyebrow">Expenses &amp; approvals</span>
+        <h2 class="h2">Spending that passes through the right hands.</h2>
+        <p class="lead">Log an expense with its receipt, category, vendor and payment method, then route it through an approval workflow. Owners see what is pending, what crossed the threshold and what repeats every month.</p>
+        <ul class="ticks" id="expense-points"></ul>
+      </div>
+      <div class="steps">
+        <h3>Expense lifecycle</h3>
+        <div class="step"><em>1</em><div><b>Record</b><span>Amount, category, vendor, payment method and receipt upload.</span></div></div>
+        <div class="step"><em>2</em><div><b>Submit</b><span>The expense waits as pending for an approver.</span></div></div>
+        <div class="step"><em>3</em><div><b>Approve or reject</b><span>Threshold flags catch large spends before they clear.</span></div></div>
+        <div class="step"><em>4</em><div><b>Resubmit</b><span>Rejected entries can be corrected and sent back.</span></div></div>
+        <div class="step"><em>5</em><div><b>Repeat</b><span>Recurring expenses generate on demand or on schedule.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reports" class="band">
+    <div class="wrap pad stack" style="gap:36px">
+      <div class="stack" style="gap:14px;max-width:660px">
+        <span class="eyebrow">Reports &amp; resilience</span>
+        <h2 class="h2">Numbers you can hand to the owner.</h2>
+        <p class="lead">Attendance, revenue and payment history come out in reports and exports, while backups and scheduled jobs keep the data safe and current.</p>
+      </div>
+      <div class="tech">
+        <div><b>Attendance reports</b><span>Filter by date range and member, from QR scans or manual entries.</span></div>
+        <div><b>Payment history</b><span>Filter, page through and export every recorded payment.</span></div>
+        <div><b>Expense exports</b><span>Excel downloads for expenses, categories, vendors and recurring expenses.</span></div>
+        <div><b>Backups &amp; restore</b><span>Scheduled database backups with a documented restore path.</span></div>
+        <div><b>Scheduled tasks</b><span>Subscription settlement, recurring expenses and backups run on the scheduler.</span></div>
+        <div><b>Docker stack</b><span>API, SPA, database and queue workers boot from one Compose file.</span></div>
       </div>
     </div>
   </section>
@@ -274,12 +312,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <h2 class="h2">A modern, SPA-friendly stack.</h2>
       </div>
       <div class="tech">
+        <div><b>Laravel 13 API</b><span>REST API with Sanctum tokens, policies, queued jobs and scheduled tasks.</span></div>
+        <div><b>React 19 SPA</b><span>Lazy-loaded routes, permission-aware navigation and Recharts dashboards.</span></div>
         <div><b>Laravel Sanctum</b><span>Token-based API authentication, no cookies.</span></div>
         <div><b>Spatie Permission</b><span>Roles and about 50 granular permissions.</span></div>
-        <div><b>React + Recharts</b><span>Lazy-loaded routes and live charts.</span></div>
         <div><b>Tailwind CSS 4</b><span>Responsive UI with a custom gym brand palette.</span></div>
         <div><b>html5-qrcode</b><span>QR and barcode scanning for attendance.</span></div>
-        <div><b>Inter</b><span>Dark surface theme tokens and clean type.</span></div>
+        <div><b>Docker Compose</b><span>API, SPA, database and queue workers in one containerised stack.</span></div>
       </div>
     </div>
   </section>
@@ -290,13 +329,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="stack">
           <span class="eyebrow">Talk to us</span>
           <h2 class="h2">Message us on WhatsApp.</h2>
-          <p class="lead">Tell us about your gym and we will reply with a walkthrough of members, subscriptions, attendance and the audit trail.</p>
+          <p class="lead">Tell us about your gym and we will reply with a walkthrough of members, subscriptions, attendance, expenses, reports and the audit trail.</p>
           <div><a class="btn btn-wa js-wa" href="#contact" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         </div>
         <form id="wa-form" autocomplete="off">
           <label for="f-name">Your name<input id="f-name" type="text" placeholder="Your name"></label>
           <label for="f-gym">Gym name and city<input id="f-gym" type="text" placeholder="Gym name, city"></label>
-          <label for="f-msg">What do you want to see?<textarea id="f-msg" placeholder="Members, payments, attendance..."></textarea></label>
+          <label for="f-msg">What do you want to see?<textarea id="f-msg" placeholder="Members, payments, attendance, expenses..."></textarea></label>
           <a class="btn btn-wa js-wa" id="f-send" href="#contact" target="_blank" rel="noopener">Send on WhatsApp</a>
           <p class="note">This opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
         </form>
@@ -317,14 +356,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 var WA_NUMBER = "9779865852942";
 
 var features = [
-  ["Member management","Full profiles with photo, address, emergency contact and medical notes. Track body measurements over time and see attendance, subscriptions and payments in one place.","M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-1a4 4 0 0 0-3-3.87M16 4.13a3.5 3.5 0 0 1 0 6.74"],
+  ["Authentication & accounts","Secure token-based login with Sanctum, plus registration, forgot-password and password-reset email links. No cookies required.","M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 15v2"],
+  ["Member management","Full profiles with photo, address, emergency contact and medical notes. QR membership cards, body measurements over time, and attendance, subscriptions and payments in one view.","M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-1a4 4 0 0 0-3-3.87M16 4.13a3.5 3.5 0 0 1 0 6.74"],
+  ["Membership plans","Define plans with name, duration, price, validity and description. Plans drive subscription pricing.","M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
   ["Subscriptions","Plan-based subscriptions with partial payments, freeze and unfreeze, renewals, and a settlement job that finalises balances on expiry.","M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"],
   ["Payments","Record full or partial payments with methods, reference numbers and generated invoice numbers. Filter and export payment history.","M3 6h18v12H3zM3 10h18M7 15h3"],
   ["Attendance","Daily check-in and check-out by QR or barcode scan, or manual entry. Reports by date range and member.","M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"],
-  ["Membership plans","Define plans with name, duration, price, validity and description. Plans drive subscription pricing.","M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
   ["Trainers","Keep specialisations, contact details and joining dates. Assign trainers and workout plans to members.","M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5"],
   ["Equipment","Track purchase date, quantity, condition and status, with a maintenance log of issue, action and cost per item.","M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"],
-  ["Notice board","Publish notices with priority and expiry, send them to members, and see read and unread status.","M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2zM10 21h4"],
+  ["Expenses & approvals","Record expenses with receipt upload, category, vendor and payment method. Route them pending, approved or rejected, with resubmit and threshold flagging.","M6 3h9l4 4v14H6zM15 3v4h4M9 13h6M9 17h4"],
+  ["Recurring expenses","Set an expense to repeat, toggle it on or off, and generate the next entry on demand.","M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"],
+  ["Notice board","Publish notices with priority and expiry, send them to members, and see read and unread status per recipient.","M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2zM10 21h4"],
   ["Membership card","A QR-coded digital card for every member, ready to print, with a repair command for broken card access links.","M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v7M14 20h3"],
   ["Dashboard & analytics","Revenue, outstanding balances, member counts and expiring subscriptions at a glance, with attendance and revenue charts.","M4 20V10M10 20V4M16 20v-7M22 20H2"],
   ["Roles & permissions","Create staff accounts, assign one or many roles, and tune a per-permission matrix for each role.","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"],
@@ -341,11 +383,22 @@ document.getElementById("rules").innerHTML = [
   "Renew expiring subscriptions in a click",
   "One live subscription per member, enforced by the service layer"
 ].map(function(t){return "<li>"+tick+"<span>"+t+"</span></li>"}).join("");
+document.getElementById("expense-points").innerHTML = [
+  "Receipts stored with every expense and downloadable later",
+  "Approve, reject and resubmit without leaving the list",
+  "Threshold flagging on expenses that need a second look",
+  "Categories, vendors and payment methods ready for forms",
+  "Recurring expenses with a toggle and generate-now action",
+  "Excel exports for expenses, categories, vendors and recurring"
+].map(function(t){return "<li>"+tick+"<span>"+t+"</span></li>"}).join("");
 document.getElementById("audit-points").innerHTML = [
   "Records actor, IP address, user agent, request URL and HTTP method",
   "Before and after values for every changed field",
   "Changes about a member are findable by that member",
-  "Filter by date, user, member, module, action, record ID, IP or free text"
+  "Filter by date, user, member, module, action, event, record ID, IP or free text",
+  "Summary counts by action, module and per-day activity",
+  "Read-only API: writes only, POST and DELETE return 405",
+  "Sensitive values redacted; member QR tokens excluded entirely"
 ].map(function(t){return "<li>"+tick+"<span>"+t+"</span></li>"}).join("");
 document.getElementById("bars").innerHTML = [["Mon",48],["Tue",62],["Wed",55],["Thu",74],["Fri",68],["Sat",92],["Sun",60]].map(function(b){
   return '<div><i style="height:'+b[1]+'%"></i>'+b[0]+'</div>';
@@ -384,10 +437,10 @@ function setMenu(open){
 burger.addEventListener("click", function(){ setMenu(mnav.hidden); });
 mnav.addEventListener("click", function(e){ if(e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !mnav.hidden){ setMenu(false); burger.focus(); } });
-window.addEventListener("resize", function(){ if(window.innerWidth > 900) setMenu(false); });
+window.addEventListener("resize", function(){ if(window.innerWidth > 1024) setMenu(false); });
 
 /* Highlight the section being viewed */
-var ids = ["features","subscriptions","roles","audit","stack","contact"];
+var ids = ["features","subscriptions","operations","reports","roles","audit","stack","contact"];
 var links = document.querySelectorAll('.dnav a, .mnav-in a');
 function spy(){
   var current = "";
